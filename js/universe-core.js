@@ -1022,15 +1022,17 @@
     }
 
     var savedPortfolioScrollY = null;
+    var wasInUniverse = false;
 
     function applyRoute(r) {
         var inUniverse = r.name !== 'portal';
 
         /* --- page frame / universe visibility --- */
         if (inUniverse) {
-            if (savedPortfolioScrollY === null && current.name === 'portal') {
+            if (!wasInUniverse && current.name === 'portal') {
                 savedPortfolioScrollY = window.scrollY;
             }
+            wasInUniverse = true;
             universe.hidden = false;
             document.documentElement.classList.add('u-locked');
             document.body.classList.add('u-locked');
@@ -1064,8 +1066,9 @@
 
         if (inUniverse) {
             if (universe && r.name === 'universe') universe.scrollTop = 0;
-        } else {
-            // Restore the EXACT scroll spot / #projects section the user entered from!
+        } else if (wasInUniverse) {
+            // ONLY restore scroll when actually EXITING the Projects Universe (never on fresh page load!)
+            wasInUniverse = false;
             var targetY = savedPortfolioScrollY;
             savedPortfolioScrollY = null;
             requestAnimationFrame(function () {
