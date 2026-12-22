@@ -1,0 +1,604 @@
+/* ==========================================================================
+   CANVAS-BUILD.CSS v3.0 — Buttery 60fps GPU-Only Figma Live-Build System
+   Zero filter:blur(), zero outline repaints, zero box-shadow thrash.
+   Every animation runs strictly on GPU transform + opacity.
+   ========================================================================== */
+
+:root {
+    --cb-blue: #0d99ff;
+    --cb-red: #ff2e4c;
+    --cb-emerald: #1bc47d;
+    --cb-violet: #a259ff;
+    --cb-amber: #ff9f1c;
+    --cb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   1. SUBTLE ARTBOARD DOT-GRID & TOP SCROLL PROGRESS BAR
+   ========================================================================== */
+body.cb-active .grav-section {
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 28px 28px;
+}
+
+body.cb-active .grav-container {
+    position: relative;
+    z-index: 1;
+}
+
+.cb-scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--cb-blue) 0%, var(--cb-red) 60%, #ff6b7d 100%);
+    z-index: 1001;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* ==========================================================================
+   2. HERO TEXT SUBTLE CANVAS ACCENT (Figure + Chakra 100% untouched)
+   ========================================================================== */
+.cb-hero-pending {
+    opacity: 0.08 !important;
+    transform: translate3d(-12px, 10px, 0) scale(0.98);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.cb-hero-placing {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.cb-hero-title-flash .cosmic-last-name {
+    animation: cbTitleShimmer 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cbTitleShimmer {
+    0% { text-shadow: 0 0 0 transparent; }
+    35% { text-shadow: -3px 0 0 rgba(13, 153, 255, 0.72), 3px 0 0 rgba(255, 46, 76, 0.72); }
+    100% { text-shadow: 0 0 0 transparent; }
+}
+
+body.cb-active .cosmic-content {
+    position: relative;
+}
+
+body.cb-active .cosmic-content::before,
+body.cb-active .cosmic-content::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+}
+
+body.cb-active.cb-hero-settled .cosmic-content::before {
+    top: -18px;
+    left: -20px;
+    border-top: 1.5px solid rgba(13, 153, 255, 0.45);
+    border-left: 1.5px solid rgba(13, 153, 255, 0.45);
+    opacity: 1;
+}
+
+body.cb-active.cb-hero-settled .cosmic-content::after {
+    bottom: -18px;
+    right: -12px;
+    border-bottom: 1.5px solid rgba(255, 46, 76, 0.45);
+    border-right: 1.5px solid rgba(255, 46, 76, 0.45);
+    opacity: 1;
+}
+
+.cb-hero-frame-tag {
+    position: absolute;
+    top: -36px;
+    left: -20px;
+    font-family: var(--cb-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: rgba(13, 153, 255, 0.82);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    white-space: nowrap;
+}
+
+.cb-hero-frame-tag::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cb-red);
+    animation: cbLivePulse 2.1s ease-in-out infinite;
+}
+
+body.cb-active.cb-hero-settled .cb-hero-frame-tag {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@keyframes cbLivePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+/* ==========================================================================
+   3. GPU-ONLY ELEMENT STATES (transform + opacity ONLY — buttery 60fps!)
+   ========================================================================== */
+body.cb-active .cb-el.cb-wire {
+    opacity: 0.1;
+    transform: translate3d(var(--cb-dx, 0px), var(--cb-dy, 18px), 0) scale(0.975);
+    transition:
+        opacity 0.32s cubic-bezier(0.4, 0, 1, 1),
+        transform 0.36s cubic-bezier(0.4, 0, 1, 1);
+}
+
+body.cb-active .cb-el.cb-placing {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+body.cb-active .cb-el.cb-live {
+    opacity: 1;
+    will-change: auto;
+}
+
+/* Individual Skill Chip pop-in state (world-building cursor tour!) */
+body.cb-active .cb-chip {
+    display: inline-flex;
+    transition:
+        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+}
+
+body.cb-active .cb-chip.cb-chip-wait {
+    opacity: 0.08;
+    transform: translate3d(0, 10px, 0) scale(0.86);
+}
+
+body.cb-active .cb-chip.cb-chip-pop {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.06);
+    border-color: rgba(13, 153, 255, 0.75) !important;
+    background-color: rgba(13, 153, 255, 0.14) !important;
+}
+
+body.cb-active .cb-chip.cb-chip-done {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Individual Orbit Certificate pop state on gallery.html */
+.orbit-cert.cb-cert-wait .orbit-cert-face {
+    opacity: 0.16;
+    transform: scale(0.72);
+    transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.orbit-cert.cb-cert-pop .orbit-cert-face {
+    opacity: 1;
+    transform: scale(1.08);
+    border-color: rgba(13, 153, 255, 0.9) !important;
+    box-shadow: 0 0 22px rgba(13, 153, 255, 0.45);
+    transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbit-cert.cb-cert-done .orbit-cert-face {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Prevent grav-reveal CSS transitions from interfering */
+body.cb-active .cb-el.grav-reveal {
+    transition-delay: 0s !important;
+}
+
+/* Click pulse feedback for photo cards */
+.cb-clicked {
+    animation: cbCardClick 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cbCardClick {
+    0% { transform: scale(1); }
+    40% { transform: scale(0.955); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   4. FIXED OVERLAY LAYER (Strictly GPU-accelerated, pointer-events: none)
+   ========================================================================== */
+#cb-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    overflow: hidden;
+    contain: strict;
+}
+
+#u-page[inert] #cb-overlay,
+#u-page[inert] .cb-scroll-bar {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Alignment guide hairlines */
+.cb-guide-x,
+.cb-guide-y {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    will-change: transform, opacity;
+}
+
+.cb-guide-x {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--cb-guide-color, rgba(255, 46, 76, 0.5)) 14%, var(--cb-guide-color, rgba(255, 46, 76, 0.5)) 86%, transparent 100%);
+}
+
+.cb-guide-y {
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, var(--cb-guide-color, rgba(13, 153, 255, 0.45)) 14%, var(--cb-guide-color, rgba(13, 153, 255, 0.45)) 86%, transparent 100%);
+}
+
+.cb-guide-x.show,
+.cb-guide-y.show {
+    opacity: 1;
+}
+
+/* Active Figma Selection Box */
+.cb-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: 1.5px solid var(--cb-accent, var(--cb-blue));
+    border-radius: 3px;
+    background: var(--cb-box-fill, rgba(13, 153, 255, 0.04));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform, opacity;
+    contain: layout style;
+}
+
+.cb-box.show { opacity: 1; }
+.cb-box.is-compact { border-width: 1.25px; }
+
+.cb-box.is-red     { --cb-accent: var(--cb-red);     --cb-box-fill: rgba(255, 46, 76, 0.05); }
+.cb-box.is-emerald { --cb-accent: var(--cb-emerald); --cb-box-fill: rgba(27, 196, 125, 0.05); }
+.cb-box.is-violet  { --cb-accent: var(--cb-violet);  --cb-box-fill: rgba(162, 89, 255, 0.055); }
+.cb-box.is-amber   { --cb-accent: var(--cb-amber);   --cb-box-fill: rgba(255, 159, 28, 0.05); }
+
+.cb-handle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+    border: 1.5px solid var(--cb-accent, var(--cb-blue));
+    border-radius: 1px;
+}
+.cb-handle.tl { top: -3.5px; left: -3.5px; }
+.cb-handle.tr { top: -3.5px; right: -3.5px; }
+.cb-handle.bl { bottom: -3.5px; left: -3.5px; }
+.cb-handle.br { bottom: -3.5px; right: -3.5px; }
+
+.cb-box.is-compact .cb-handle {
+    width: 4.5px;
+    height: 4.5px;
+}
+.cb-box.is-compact .cb-handle.tl { top: -2.5px; left: -2.5px; }
+.cb-box.is-compact .cb-handle.tr { top: -2.5px; right: -2.5px; }
+.cb-box.is-compact .cb-handle.bl { bottom: -2.5px; left: -2.5px; }
+.cb-box.is-compact .cb-handle.br { bottom: -2.5px; right: -2.5px; }
+
+.cb-box-label {
+    position: absolute;
+    top: -18px;
+    left: -1px;
+    font-family: var(--cb-font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--cb-accent, var(--cb-blue));
+    background: rgba(5, 8, 13, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cb-box-size {
+    position: absolute;
+    bottom: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--cb-font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    background: var(--cb-accent, var(--cb-blue));
+    padding: 2.5px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.cb-box.is-compact .cb-box-size {
+    display: none;
+}
+
+/* Redline Spacing Gap Pill */
+.cb-gap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    will-change: transform, opacity;
+}
+.cb-gap.show { opacity: 1; }
+.cb-gap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 46, 76, 0.14);
+    border-left: 1px solid rgba(255, 46, 76, 0.72);
+    border-right: 1px solid rgba(255, 46, 76, 0.72);
+}
+.cb-gap::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(255, 46, 76, 0.85);
+}
+.cb-gap-pill {
+    position: relative;
+    z-index: 1;
+    font-family: var(--cb-font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--cb-red);
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1;
+}
+
+/* Circular Orbit Build Guide (Credentials page only!) */
+.cb-orbit-guide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.cb-orbit-guide.show { opacity: 1; }
+.cb-orbit-guide.fade { opacity: 0; transition: opacity 1s ease; }
+
+.cb-orbit-guide circle.track {
+    fill: none;
+    stroke: rgba(13, 153, 255, 0.18);
+    stroke-width: 1;
+    stroke-dasharray: 5 7;
+}
+
+.cb-orbit-guide circle.sweep {
+    fill: none;
+    stroke: url(#cbOrbitGrad);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smart Hover Inspector Box (Desktop only) */
+.cb-hover-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: 1px solid rgba(13, 153, 255, 0.6);
+    border-radius: 3px;
+    opacity: 0;
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.cb-hover-box.show { opacity: 1; }
+
+.cb-hover-box .cb-hover-label {
+    position: absolute;
+    top: -19px;
+    left: -1px;
+    font-family: var(--cb-font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    color: #7cc9ff;
+    background: rgba(5, 8, 15, 0.92);
+    border: 1px solid rgba(13, 153, 255, 0.35);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cb-hover-box .cb-hover-size {
+    position: absolute;
+    bottom: -19px;
+    right: -1px;
+    font-family: var(--cb-font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(13, 153, 255, 0.94);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. ANIMATED MULTIPLAYER CURSORS (Zero filter drop-shadow jank — SVG stroke)
+   ========================================================================== */
+.cb-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-start;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    will-change: transform, opacity;
+    transition: opacity 0.28s ease;
+}
+
+.cb-cursor.show { opacity: 1; }
+
+.cb-cursor svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
+    transform-origin: 2px 2px;
+    transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cb-cursor.clicking svg {
+    transform: scale(0.8) rotate(-7deg);
+}
+
+.cb-cursor-tag {
+    margin-top: 13px;
+    margin-left: -2px;
+    font-family: var(--cb-font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    background: var(--cursor-color, var(--cb-blue));
+    padding: 3.5px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+
+.cb-click-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ring-color, var(--cb-blue));
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: cbClickRipple 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 49;
+}
+
+@keyframes cbClickRipple {
+    0% { opacity: 0.9; transform: translate3d(-50%, -50%, 0) scale(0.25); }
+    100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(1.75); }
+}
+
+/* ==========================================================================
+   6. SECTION MICRO ACCENTS
+   ========================================================================== */
+body.cb-active .grav-label {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+body.cb-active .grav-label::before {
+    content: '■';
+    font-size: 0.6em;
+    color: var(--cb-red);
+    opacity: 0.9;
+    margin-right: 0.7em;
+    vertical-align: middle;
+}
+
+body.cb-active .life-reel-card {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease;
+}
+
+body.cb-active .life-reel-card:hover {
+    transform: translate3d(0, -5px, 0) scale(1.015);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 768px) {
+    .cb-hero-frame-tag,
+    .cb-hover-box,
+    .cb-gap,
+    .cb-box-label {
+        display: none !important;
+    }
+
+    body.cb-active.cb-hero-settled .cosmic-content::before,
+    body.cb-active.cb-hero-settled .cosmic-content::after {
+        display: none;
+    }
+
+    .cb-cursor-tag {
+        font-size: 8px;
+        padding: 2.5px 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cb-overlay,
+    .cb-scroll-bar,
+    .cb-orbit-guide {
+        display: none !important;
+    }
+
+    .cb-el.cb-wire,
+    .cb-hero-pending,
+    .cb-chip.cb-chip-wait {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

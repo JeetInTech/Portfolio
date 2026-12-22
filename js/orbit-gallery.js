@@ -29,7 +29,7 @@
         { img: '../images/c9.jpg', cat: 'aiml', title: 'AI Engineering', badge: 'AI / ML' },
         { img: '../images/c10.jpg', cat: 'aiml', title: 'Reinforcement Learning', badge: 'AI / ML' },
         { img: '../images/c11.jpg', cat: 'aiml', title: 'MLOps & Deployment', badge: 'AI / ML' },
-        { img: '../images/cert-ideathon.jpg', cat: 'competition', title: 'Ideathon 2.0 — 1st Place', badge: 'Competition' },
+        { img: '../images/cert-ideathon.jpg', cat: 'competition', title: 'Ideathon 2.0 — Idea Recognized', badge: 'Competition' },
         { img: '../images/cert-winner.jpg', cat: 'competition', title: 'Competition Winner', badge: 'Competition' },
         { img: '../images/cert-metaloop.jpg', cat: 'competition', title: 'Metaloop Recognition', badge: 'Competition' },
         { img: '../images/certs/Coursera-1EHWFX70U8N5.jpg', cat: 'aiml', pdf: '../certs/Coursera-1EHWFX70U8N5.pdf', title: 'Coursera Certificate', badge: 'AI / ML' },

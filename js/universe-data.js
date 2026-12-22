@@ -69,7 +69,7 @@ window.UNIVERSE_DATA = {
             id: 'memecredible',
             world: 'live',
             name: 'MR. MEMECREDIBLE',
-            blurb: 'Published VS Code Extension with 904 installs.',
+            blurb: 'Published VS Code Extension with 1,000+ installs.',
             what: 'A VS Code extension published on the Microsoft Visual Studio Marketplace. It subscribes to the editor’s diagnostic stream and maps syntax health onto a nine-stage meter rendered in an isolated Webview, with all scoring kept inside a 16ms frame budget so typing never stutters.',
             tech: ['TypeScript', 'VS Code Extension API', 'Node.js', 'Webview IPC', 'HTML5', 'CSS3 Animations'],
             status: 'LIVE',

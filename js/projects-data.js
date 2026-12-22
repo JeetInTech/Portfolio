@@ -48,7 +48,7 @@ window.PROJECTS_DATA = [
     {
         id: "memecredible",
         title: "Mr. Memecredible",
-        subtitle: "Published VS Code Extension · 904 Installs",
+        subtitle: "Published VS Code Extension · 1,000+ Installs",
         tier: "flagship",
         tierLabel: "⭐ High-Impact Flagship",
         status: "Published Developer Tool",
@@ -58,9 +58,9 @@ window.PROJECTS_DATA = [
         url: "https://marketplace.visualstudio.com/items?itemName=SangramjeetGhosh.mr-memecredible",
         displayUrl: "marketplace.visualstudio.com",
         screenshot: "https://api.microlink.io/?url=https%3A%2F%2Fmarketplace.visualstudio.com%2Fitems%3FitemName%3DSangramjeetGhosh.mr-memecredible&screenshot=true&meta=false&embed=screenshot.url",
-        tagline: "High-performance developer productivity tool published on the Microsoft VS Code Marketplace with 904 active installs.",
+        tagline: "High-performance developer productivity tool published on the Microsoft VS Code Marketplace with 1,000+ installs.",
         metrics: [
-            { label: "Active Installs", value: "904 Devs" },
+            { label: "Active Installs", value: "1,000+ Devs" },
             { label: "Diagnostic Budget", value: "< 16 ms" },
             { label: "Meme Stages", value: "9 Uncanny" },
             { label: "Typing Latency", value: "0 ms Delay" }

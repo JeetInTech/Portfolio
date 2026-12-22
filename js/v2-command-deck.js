@@ -338,7 +338,7 @@ window.showRoadmapDetail = function(year) {
     var details = {
         '2022': 'Foundations: Algorithms, Data Structures, Python Architecture, Core Web Engineering.',
         '2023': 'Deep Tech & CV: Computer Vision, OpenCV, PyTorch, Real-Time Inference pipelines.',
-        '2024': 'Ideathon 1st Place Winner: IDEO 2023 Global Champion, Scalable AI Solution Architecture.',
+        '2024': 'Ideathon 2.0 — Idea Recognized & Selected, RAG & Multi-Agent AI Systems.',
         '2025': 'Tech Internship & SaaS Launch: Production AI Microservices, Neuroviai Content Automation.',
         '2026': 'Autonomous AI Fleet & Founding Engineer: Multi-Agent Swarms, Self-Healing Systems, Enterprise Scale.'
     };

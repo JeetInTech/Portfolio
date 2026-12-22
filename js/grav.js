@@ -182,45 +182,189 @@ function selectGravNode(key) {
     var submit = document.getElementById('terminalSubmit');
     if (!output || !input) return;
 
+    var history = [];
+    var historyIdx = -1;
+
     var cmds = {
-        help: '<span class="term-grav-sys">available commands:</span>\n<span class="term-grav-key">  whoami   </span><span class="term-grav-val">  Identity profile</span>\n<span class="term-grav-key">  neurovia </span><span class="term-grav-val">  Flagship SaaS details</span>\n<span class="term-grav-key">  projects </span><span class="term-grav-val">  Engineering projects</span>\n<span class="term-grav-key">  skills   </span><span class="term-grav-val">  Technology arsenal</span>\n<span class="term-grav-key">  resume   </span><span class="term-grav-val">  CV download links</span>\n<span class="term-grav-key">  contact  </span><span class="term-grav-val">  Contact channels</span>\n<span class="term-grav-key">  clear    </span><span class="term-grav-val">  Clear terminal</span>',
-        whoami: '<span class="term-grav-key">Name    </span> <span class="term-grav-val">Sangramjeet Ghosh</span>\n<span class="term-grav-key">Role    </span> <span class="term-grav-val">AI Engineer &amp; Founder @ Neuroviai</span>\n<span class="term-grav-key">Degree  </span> <span class="term-grav-val">B.Tech CSE (AI/ML) · GPA 8.0/10</span>\n<span class="term-grav-key">Stack   </span> <span class="term-grav-val">Python · FastAPI · LangGraph · Next.js · pgvector · AWS</span>\n<span class="term-grav-key">Status  </span> <span class="term-grav-val">OPEN TO HIRE · OPEN TO COLLABORATE</span>',
-        neurovia: '<span class="term-grav-sys">// NEUROVIAI — LIVE SaaS</span>\n<span class="term-grav-key">URL     </span> <span class="term-grav-val">https://neuroviai.dev/</span>\n<span class="term-grav-key">Users   </span> <span class="term-grav-val">1.2K+ monthly visitors, paying users</span>\n<span class="term-grav-key">Uptime  </span> <span class="term-grav-val">99.7% SLA</span>\n<span class="term-grav-key">LLM     </span> <span class="term-grav-val">4-tier: Gemini -> GPT-4 -> Groq -> Claude</span>',
-        projects: '<span class="term-grav-sys">// 40+ PROJECTS</span>\n<span class="term-grav-val">1. Neuroviai</span>   — Live SaaS, Next.js 14 + FastAPI\n<span class="term-grav-val">2. Second Brain</span>  — Knowledge mgmt, pgvector + Gemini\n<span class="term-grav-val">3. SANA</span>          — Voice AI, React 19 + Three.js\n<span class="term-grav-val">4. Sebastian</span>     — Autonomous AI OS, 92 tools\n<span class="term-grav-val">5. Crafting Brain</span>— Creative agency platform',
-        skills: '<span class="term-grav-sys">// ARSENAL</span>\n<span class="term-grav-key">AI/LLMs </span> <span class="term-grav-val">LangChain · LangGraph · RAG · Gemini · GPT-4 · Groq</span>\n<span class="term-grav-key">ML/CV   </span> <span class="term-grav-val">PyTorch · TensorFlow · OpenCV · MediaPipe · BERT</span>\n<span class="term-grav-key">Backend </span> <span class="term-grav-val">Python · FastAPI · PostgreSQL · pgvector · Supabase</span>\n<span class="term-grav-key">Frontend</span> <span class="term-grav-val">React 19 · Next.js 15 · TypeScript · Three.js</span>\n<span class="term-grav-key">Cloud   </span> <span class="term-grav-val">AWS (Certified) · Docker · GitHub Actions · Vercel</span>',
-        resume: '<span class="term-grav-sys">// DOWNLOADS (7 PROFILES)</span>\n<span class="term-grav-key">AI/AGENT</span> <span class="term-grav-val">../resumes/AI_Agentic_Systems_Engineer.pdf</span>\n<span class="term-grav-key">FULLSTACK</span><span class="term-grav-val">../resumes/Full_Stack_Software_Engineer.pdf</span>\n<span class="term-grav-key">ML/DATA </span> <span class="term-grav-val">../resumes/Data_Scientist_Machine_Learning.pdf</span>\n<span class="term-grav-key">BACKEND </span> <span class="term-grav-val">../resumes/Backend_Software_Engineer.pdf</span>\n<span class="term-grav-key">FRONTEND</span> <span class="term-grav-val">../resumes/Frontend_Software_Engineer.pdf</span>\n<span class="term-grav-key">DESKTOP </span> <span class="term-grav-val">../resumes/Desktop_Systems_Automation_Engineer.pdf</span>\n<span class="term-grav-key">MASTER CV</span><span class="term-grav-val">../resumes/Sangramjeet_Ghosh_CV.pdf</span>',
-        contact: '<span class="term-grav-sys">// CONTACT</span>\n<span class="term-grav-key">Email   </span> <span class="term-grav-val">sangramjeet47@gmail.com</span>\n<span class="term-grav-key">LinkedIn</span> <span class="term-grav-val">linkedin.com/in/sangramjeetghosh</span>\n<span class="term-grav-key">GitHub  </span> <span class="term-grav-val">github.com/JeetInTech</span>\n<span class="term-grav-key">Twitter </span> <span class="term-grav-val">@SangramJee97448</span>'
+        help:
+            '<span class="term-grav-sys">// AVAILABLE COMMANDS</span>\n' +
+            '<span class="term-grav-key">  hi          </span><span class="term-grav-val">Quick friendly intro</span>\n' +
+            '<span class="term-grav-key">  whoami      </span><span class="term-grav-val">Identity &amp; live status</span>\n' +
+            '<span class="term-grav-key">  education   </span><span class="term-grav-val">Degree, GPA (8.06) &amp; research paper</span>\n' +
+            '<span class="term-grav-key">  neuroviai   </span><span class="term-grav-val">Flagship SaaS architecture &amp; link</span>\n' +
+            '<span class="term-grav-key">  projects    </span><span class="term-grav-val">Top builds + quick links</span>\n' +
+            '<span class="term-grav-key">  skills      </span><span class="term-grav-val">Core tech stack (AI, Web, Netlify/Docker)</span>\n' +
+            '<span class="term-grav-key">  achievements</span><span class="term-grav-val">Recognition, VS Code ext, published book</span>\n' +
+            '<span class="term-grav-key">  contact     </span><span class="term-grav-val">Clickable email &amp; socials</span>\n' +
+            '<span class="term-grav-key">  resume      </span><span class="term-grav-val">7 tailored PDF resumes</span>\n' +
+            '<span class="term-grav-key">  open &lt;name&gt; </span><span class="term-grav-val">Jump/open: universe, neuroviai, github, linkedin, life, creds</span>\n' +
+            '<span class="term-grav-key">  clear       </span><span class="term-grav-val">Clear terminal screen</span>',
+        hi:
+            '<span class="term-grav-sys">sebastian:</span> Hey! Welcome to Sangramjeet\'s interactive terminal.\n' +
+            '<span class="term-grav-val">I build AI automation, full-stack SaaS &amp; multi-agent systems (Founder @ <a href="https://neuroviai.dev/" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">Neuroviai</a>).</span>\n' +
+            '<span class="term-grav-sys">try next:</span> <span class="term-grav-cmd">open universe</span> · <span class="term-grav-cmd">projects</span> · <span class="term-grav-cmd">education</span> · <span class="term-grav-cmd">contact</span>',
+        whoami:
+            '<span class="term-grav-key">Name    </span> <span class="term-grav-val">Sangramjeet Ghosh (Jeet)</span>\n' +
+            '<span class="term-grav-key">Role    </span> <span class="term-grav-val">AI Engineer &amp; Founder @ Neuroviai</span>\n' +
+            '<span class="term-grav-key">Degree  </span> <span class="term-grav-val">B.Tech CSE (AI/ML) · GPA 8.06/10</span>\n' +
+            '<span class="term-grav-key">Stack   </span> <span class="term-grav-val">Python · FastAPI · LangGraph · Next.js · Netlify · Docker</span>\n' +
+            '<span class="term-grav-key">Status  </span> <span class="term-grav-val">OPEN TO HIRE · OPEN TO COLLABORATE</span>',
+        education:
+            '<span class="term-grav-sys">// EDUCATION &amp; RESEARCH</span>\n' +
+            '<span class="term-grav-key">College </span> <span class="term-grav-val">Malla Reddy University, Hyderabad</span>\n' +
+            '<span class="term-grav-key">Degree  </span> <span class="term-grav-val">B.Tech CSE (AI &amp; Machine Learning) · 2026</span>\n' +
+            '<span class="term-grav-key">GPA     </span> <span class="term-grav-val">8.06 / 10</span>\n' +
+            '<span class="term-grav-key">School  </span> <span class="term-grav-val">St. Andrews School (2021) · Radcliffe School (2019)</span>\n' +
+            '<span class="term-grav-key">Research</span> <span class="term-grav-val">Co-authored AI/NLP paper published in IJISRT</span>',
+        neuroviai:
+            '<span class="term-grav-sys">// NEUROVIAI — LIVE SaaS</span>\n' +
+            '<span class="term-grav-key">URL     </span> <a href="https://neuroviai.dev/" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">https://neuroviai.dev/</a>\n' +
+            '<span class="term-grav-key">Users   </span> <span class="term-grav-val">1.2K+ monthly visitors, paying customers</span>\n' +
+            '<span class="term-grav-key">Uptime  </span> <span class="term-grav-val">99.7% SLA · 6 FastAPI microservices</span>\n' +
+            '<span class="term-grav-key">LLM     </span> <span class="term-grav-val">4-tier fallback: Gemini → Groq → HF → Ollama</span>',
+        projects:
+            '<span class="term-grav-sys">// FEATURED BUILDS</span> (type <span class="term-grav-cmd">open universe</span> for interactive view)\n' +
+            '<span class="term-grav-val">1. <a href="https://neuroviai.dev/" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">Neuroviai</a></span>        — Live AI content automation SaaS\n' +
+            '<span class="term-grav-val">2. <a href="https://secondbraindev.vercel.app/" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">Second Brain</a></span>     — AI knowledge engine (pgvector + Gemini)\n' +
+            '<span class="term-grav-val">3. <a href="https://marketplace.visualstudio.com/items?itemName=SangramjeetGhosh.mr-memecredible" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">Mr. Memecredible</a></span> — VS Code Extension (1,000+ installs)\n' +
+            '<span class="term-grav-val">4. SANA</span>             — Multilingual real-time voice AI\n' +
+            '<span class="term-grav-val">5. Sebastian</span>        — Autonomous AI OS (92 registered tools)',
+        skills:
+            '<span class="term-grav-sys">// ARSENAL</span>\n' +
+            '<span class="term-grav-key">AI/LLMs </span> <span class="term-grav-val">LangChain · LangGraph · RAG · Gemini · GPT-4 · Groq</span>\n' +
+            '<span class="term-grav-key">ML/CV   </span> <span class="term-grav-val">PyTorch · TensorFlow · OpenCV · MediaPipe · BERT</span>\n' +
+            '<span class="term-grav-key">Backend </span> <span class="term-grav-val">Python · FastAPI · PostgreSQL · pgvector · Supabase</span>\n' +
+            '<span class="term-grav-key">Frontend</span> <span class="term-grav-val">React 19 · Next.js 15 · TypeScript · Three.js</span>\n' +
+            '<span class="term-grav-key">Cloud   </span> <span class="term-grav-val">Netlify · Vercel · Render · Docker · GitHub Actions</span>',
+        achievements:
+            '<span class="term-grav-sys">// HIGHLIGHTS</span>\n' +
+            '<span class="term-grav-val">• Ideathon 2.0 — AI healthcare idea recognized &amp; selected</span>\n' +
+            '<span class="term-grav-val">• Mr. Memecredible — 1,000+ installs on VS Code Marketplace</span>\n' +
+            '<span class="term-grav-val">• Published Book — Touchless Gestures &amp; HCI (Amazon)</span>\n' +
+            '<span class="term-grav-val">• 30+ Verified Certifications (type <span class="term-grav-cmd">open creds</span>)</span>',
+        resume:
+            '<span class="term-grav-sys">// DOWNLOADS (7 PROFILES)</span>\n' +
+            '<span class="term-grav-val">• <a href="./resumes/AI_Agentic_Systems_Engineer.pdf" download style="color:#7cc9ff;text-decoration:underline;">AI &amp; Agentic Systems Engineer</a></span>\n' +
+            '<span class="term-grav-val">• <a href="./resumes/Full_Stack_Software_Engineer.pdf" download style="color:#7cc9ff;text-decoration:underline;">Full-Stack Software Engineer</a></span>\n' +
+            '<span class="term-grav-val">• <a href="./resumes/Data_Scientist_Machine_Learning.pdf" download style="color:#7cc9ff;text-decoration:underline;">Data Scientist &amp; ML Engineer</a></span>\n' +
+            '<span class="term-grav-val">• <a href="./resumes/Sangramjeet_Ghosh_CV.pdf" download style="color:#7cc9ff;text-decoration:underline;">Complete Master CV (PDF)</a></span>',
+        contact:
+            '<span class="term-grav-sys">// CONTACT</span>\n' +
+            '<span class="term-grav-key">Email   </span> <a href="mailto:sangramjeet47@gmail.com" style="color:#7cc9ff;text-decoration:underline;">sangramjeet47@gmail.com</a>\n' +
+            '<span class="term-grav-key">LinkedIn</span> <a href="https://www.linkedin.com/in/sangramjeetghosh/" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">linkedin.com/in/sangramjeetghosh</a>\n' +
+            '<span class="term-grav-key">GitHub  </span> <a href="https://github.com/JeetInTech" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">github.com/JeetInTech</a>\n' +
+            '<span class="term-grav-key">X/Twit  </span> <a href="https://x.com/SangramJee97448" target="_blank" rel="noopener" style="color:#7cc9ff;text-decoration:underline;">@SangramJee97448</a>'
     };
+
+    var aliases = {
+        hello: 'hi', hey: 'hi', yo: 'hi',
+        neurovia: 'neuroviai', saas: 'neuroviai',
+        edu: 'education', college: 'education', gpa: 'education',
+        about: 'whoami', info: 'whoami', bio: 'whoami',
+        award: 'achievements', awards: 'achievements', recognition: 'achievements',
+        socials: 'contact', email: 'contact', links: 'contact',
+        cv: 'resume', stack: 'skills', tech: 'skills'
+    };
+
+    var actions = {
+        'open universe': function () {
+            location.hash = '#/universe';
+            return '<span class="term-grav-sys">launching:</span> Opening Projects Universe...';
+        },
+        'universe': function () { return actions['open universe'](); },
+        'open neuroviai': function () {
+            window.open('https://neuroviai.dev/', '_blank', 'noopener');
+            return '<span class="term-grav-sys">opened:</span> https://neuroviai.dev/';
+        },
+        'open github': function () {
+            window.open('https://github.com/JeetInTech', '_blank', 'noopener');
+            return '<span class="term-grav-sys">opened:</span> https://github.com/JeetInTech';
+        },
+        'open linkedin': function () {
+            window.open('https://www.linkedin.com/in/sangramjeetghosh/', '_blank', 'noopener');
+            return '<span class="term-grav-sys">opened:</span> linkedin.com/in/sangramjeetghosh';
+        },
+        'open life': function () {
+            window.location.href = './html/life.html';
+            return '<span class="term-grav-sys">navigating:</span> Opening Journey of Life...';
+        },
+        'open creds': function () {
+            window.location.href = './html/gallery.html';
+            return '<span class="term-grav-sys">navigating:</span> Opening Credentials Orbit...';
+        },
+        'open certs': function () { return actions['open creds'](); },
+        'open credentials': function () { return actions['open creds'](); },
+        'life': function () { return actions['open life'](); },
+        'creds': function () { return actions['open creds'](); },
+        'certs': function () { return actions['open creds'](); }
+    };
+
+    var autocompleteList = Object.keys(cmds).concat(Object.keys(actions));
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+    }
 
     function printLine(html, isCmd) {
         var p = document.createElement('p');
         p.className = 'term-grav-line';
         p.innerHTML = isCmd
-            ? '<span class="term-grav-prompt">JEET@SYSTEM ~$</span> <span class="term-grav-cmd">' + html + '</span>'
+            ? '<span class="term-grav-prompt">JEET@SYSTEM ~$</span> <span class="term-grav-cmd">' + escapeHtml(html) + '</span>'
             : html;
         output.appendChild(p);
         output.scrollTop = output.scrollHeight;
     }
 
     function runCmd(cmd) {
-        var t = (cmd || '').trim().toLowerCase();
-        printLine(cmd || '', true);
+        var raw = (cmd || '').trim();
+        var t = raw.toLowerCase();
+        printLine(raw, true);
         if (!t) return;
-        if (t === 'clear') {
+        history.push(raw);
+        historyIdx = history.length;
+
+        if (t === 'clear' || t === 'cls') {
             output.innerHTML = '';
-            printLine('<span class="term-grav-sys">system:</span> Cleared. Type <span class="term-grav-cmd">help</span>.');
+            printLine('<span class="term-grav-sys">system:</span> Cleared. Try <span class="term-grav-cmd">hi</span> or <span class="term-grav-cmd">help</span>.');
             return;
         }
-        var result = cmds[t];
-        if (result) {
-            printLine(result);
+        if (actions[t]) {
+            printLine(actions[t]());
+            return;
+        }
+        var key = cmds[t] ? t : aliases[t];
+        if (key && cmds[key]) {
+            printLine(cmds[key]);
         } else {
-            printLine('<span class="term-grav-sys">error:</span> Unknown: <span class="term-grav-cmd">' + t + '</span>. Type <span class="term-grav-cmd">help</span>.');
+            var hint = autocompleteList.find(function (c) { return c.indexOf(t.split(' ')[0]) === 0; });
+            printLine('<span class="term-grav-sys">sebastian:</span> Unknown command <span class="term-grav-cmd">' + escapeHtml(t) + '</span>.' +
+                (hint ? ' Did you mean <span class="term-grav-cmd">' + hint + '</span>?' : ' Type <span class="term-grav-cmd">help</span> or click any chip below.'));
         }
     }
 
-    input.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') { runCmd(input.value); input.value = ''; }
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            runCmd(input.value);
+            input.value = '';
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            var val = input.value.trim().toLowerCase();
+            if (!val) return;
+            var match = autocompleteList.find(function (c) { return c.indexOf(val) === 0; });
+            if (match) input.value = match;
+        } else if (e.key === 'ArrowUp') {
+            if (!history.length) return;
+            e.preventDefault();
+            historyIdx = Math.max(0, historyIdx - 1);
+            input.value = history[historyIdx] || '';
+        } else if (e.key === 'ArrowDown') {
+            if (!history.length) return;
+            e.preventDefault();
+            historyIdx = Math.min(history.length, historyIdx + 1);
+            input.value = history[historyIdx] || '';
+        }
     });
     if (submit) {
         submit.addEventListener('click', function() { runCmd(input.value); input.value = ''; input.focus(); });

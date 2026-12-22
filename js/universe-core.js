@@ -681,31 +681,95 @@
         close.addEventListener('click', function () { stepUp(); });
         detailPanel.appendChild(close);
 
+        /* Cross-lookup richer metadata from projects-data.js (metrics, architecture, challenges) */
+        function findRichProject(proj) {
+            var list = window.PROJECTS_DATA;
+            if (!Array.isArray(list)) return null;
+            var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+            var pid = norm(proj.id);
+            var pname = norm(proj.name);
+            for (var i = 0; i < list.length; i++) {
+                var r = list[i];
+                var rid = norm(r.id);
+                var rtitle = norm(r.title);
+                if (rid && (rid === pid || pid.indexOf(rid) === 0 || rid.indexOf(pid) === 0)) return r;
+                if (rtitle && pname && (rtitle === pname || pname.indexOf(rtitle) === 0 || rtitle.indexOf(pname) === 0)) return r;
+            }
+            return null;
+        }
+
+        var rich = findRichProject(p);
+
         var eyebrow = el('div', 'u-detail__eyebrow');
         eyebrow.appendChild(el('span', null, w ? w.index + ' / ' + w.title : 'PROJECT'));
+        var statusChipTop = el('span', 'u-status ' + (STATUS_CLASS[p.status] || 'u-status--private'), p.status);
+        eyebrow.appendChild(statusChipTop);
         detailPanel.appendChild(eyebrow);
 
         var h = el('h2', 'u-detail__name', p.name);
         h.id = 'u-detail-title';
         detailPanel.appendChild(h);
 
-        detailPanel.appendChild(el('p', 'u-detail__blurb', p.blurb));
+        detailPanel.appendChild(el('p', 'u-detail__blurb', (rich && rich.tagline) || p.blurb));
 
-        detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'What it does'));
-        detailPanel.appendChild(el('p', 'u-detail__what', p.what));
+        /* Live domain / quick-launch header bar */
+        if (p.url || p.repo) {
+            var bar = el('div', 'u-detail__bar');
+            var dot = el('span', 'u-detail__bar-dot' + (p.status === 'LIVE' ? ' is-live' : ''));
+            bar.appendChild(dot);
+            var hostText = (rich && rich.displayUrl) || (p.url ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'github.com');
+            bar.appendChild(el('span', 'u-detail__bar-url', hostText));
+            var barAct = el('a', 'u-detail__bar-cta', p.url ? 'Launch Live ↗' : 'View Code ↗');
+            barAct.href = p.url || p.repo;
+            barAct.target = '_blank';
+            barAct.rel = 'noopener noreferrer';
+            bar.appendChild(barAct);
+            detailPanel.appendChild(bar);
+        }
 
-        detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Technology'));
+        /* Real metrics grid (from projects-data.js when available) */
+        if (rich && Array.isArray(rich.metrics) && rich.metrics.length) {
+            var mGrid = el('div', 'u-detail__metrics');
+            rich.metrics.forEach(function (m) {
+                var card = el('div', 'u-detail__metric');
+                card.appendChild(el('span', 'u-detail__metric-val', m.value));
+                card.appendChild(el('span', 'u-detail__metric-key', m.label));
+                mGrid.appendChild(card);
+            });
+            detailPanel.appendChild(mGrid);
+        }
+
+        detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Overview'));
+        detailPanel.appendChild(el('p', 'u-detail__what', (rich && rich.desc) || p.what));
+
+        /* Numbered system architecture breakdown */
+        if (rich && Array.isArray(rich.architecture) && rich.architecture.length) {
+            detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'System Architecture'));
+            var archList = el('div', 'u-detail__arch');
+            rich.architecture.forEach(function (step) {
+                var row = el('div', 'u-detail__arch-row');
+                row.appendChild(el('span', 'u-detail__arch-step', step.step));
+                row.appendChild(el('span', 'u-detail__arch-detail', step.detail));
+                archList.appendChild(row);
+            });
+            detailPanel.appendChild(archList);
+        }
+
+        /* Engineering challenge highlight */
+        if (rich && rich.challenges) {
+            var chal = el('div', 'u-detail__challenge');
+            chal.appendChild(el('span', 'u-detail__challenge-label', 'Key Engineering Challenge'));
+            chal.appendChild(el('p', 'u-detail__challenge-text', rich.challenges));
+            detailPanel.appendChild(chal);
+        }
+
+        detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Technology Stack'));
         var chips = el('ul', 'u-chips');
-        (p.tech || []).forEach(function (t) {
+        var techList = (rich && Array.isArray(rich.stack) && rich.stack.length) ? rich.stack : (p.tech || []);
+        techList.forEach(function (t) {
             chips.appendChild(el('li', 'u-chip', t));
         });
         detailPanel.appendChild(chips);
-
-        detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Status'));
-        var st = el('p', null);
-        var chip = el('span', 'u-status ' + (STATUS_CLASS[p.status] || 'u-status--private'), p.status);
-        st.appendChild(chip);
-        detailPanel.appendChild(st);
 
         /* NO FAKE LINKS — a button exists only when a real URL exists. */
         var links = el('div', 'u-detail__links');
@@ -715,7 +779,7 @@
             a.href = p.url;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
-            a.appendChild(document.createTextNode('Visit'));
+            a.appendChild(document.createTextNode('Visit Live'));
             a.appendChild(extIcon());
             a.setAttribute('aria-label', 'Visit ' + p.name + ', opens in a new tab');
             links.appendChild(a);
@@ -726,7 +790,7 @@
             r.href = p.repo;
             r.target = '_blank';
             r.rel = 'noopener noreferrer';
-            r.appendChild(document.createTextNode('Source'));
+            r.appendChild(document.createTextNode('Source Code'));
             r.appendChild(extIcon());
             r.setAttribute('aria-label', 'Source code for ' + p.name + ', opens in a new tab');
             links.appendChild(r);

@@ -1518,3 +1518,154 @@ body.u-locked {
     .u-detail__panel { opacity: 1; transform: none; }
     .u-detail { backdrop-filter: none; background: rgba(3, 4, 7, 0.97); }
 }
+
+/* ==========================================================================
+   RICH PROJECT CASE-STUDY DOSSIER (u-detail upgrades)
+   ========================================================================== */
+.u-detail__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: 64px;
+}
+
+.u-detail__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+}
+
+.u-detail__bar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.7);
+    flex-shrink: 0;
+}
+
+.u-detail__bar-dot.is-live {
+    background: #1bc47d;
+    box-shadow: 0 0 10px rgba(27, 196, 125, 0.8);
+}
+
+.u-detail__bar-url {
+    color: rgba(226, 232, 240, 0.85);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.u-detail__bar-cta {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #7cc9ff;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(13, 153, 255, 0.4);
+    background: rgba(13, 153, 255, 0.12);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.u-detail__bar-cta:hover {
+    background: rgba(13, 153, 255, 0.24);
+    border-color: rgba(13, 153, 255, 0.8);
+}
+
+.u-detail__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin: 0 0 22px;
+}
+
+.u-detail__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+}
+
+.u-detail__metric-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
+.u-detail__metric-key {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(148, 163, 184, 0.85);
+}
+
+.u-detail__arch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 20px;
+}
+
+.u-detail__arch-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-left: 2px solid #0d99ff;
+    background: rgba(13, 153, 255, 0.04);
+}
+
+.u-detail__arch-step {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7cc9ff;
+}
+
+.u-detail__arch-detail {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(226, 232, 240, 0.88);
+}
+
+.u-detail__challenge {
+    margin: 16px 0 20px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 46, 76, 0.28);
+    border-left: 3px solid #ff2e4c;
+    background: rgba(255, 46, 76, 0.06);
+}
+
+.u-detail__challenge-label {
+    display: block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ff8fa0;
+    margin-bottom: 5px;
+}
+
+.u-detail__challenge-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(241, 245, 249, 0.9);
+}

@@ -22,7 +22,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Scroll Active Link & Sticky Header
+    // Scroll Active Link & Sticky Header (viewport-based for accuracy across all sections)
+    function updateActiveNav() {
+        const probeY = window.innerHeight * 0.32;
+        const navMap = [
+            { id: 'home',         href: '#home' },
+            { id: 'about',        href: '#about' },
+            { id: 'journey',      href: '#journey' },
+            { id: 'architecture', href: '#architecture' },
+            { id: 'skills',       href: '#skills' },
+            { id: 'projects',     href: '#projects' },
+            { id: 'terminal',     href: '#terminal' },
+            { id: 'achievements', href: '#achievements' },
+            { id: 'certi',        href: '#achievements' },
+            { id: 'life',         href: '#life' },
+            { id: 'contact',      href: '#contact' }
+        ];
+
+        let matchedHref = null;
+        for (let i = navMap.length - 1; i >= 0; i--) {
+            const el = document.getElementById(navMap[i].id);
+            if (!el) continue;
+            const r = el.getBoundingClientRect();
+            if (r.top <= probeY && r.bottom >= 60) {
+                matchedHref = navMap[i].href;
+                break;
+            }
+        }
+
+        if (!matchedHref) {
+            // Fallback to the closest section top above the probe line
+            for (let i = navMap.length - 1; i >= 0; i--) {
+                const el = document.getElementById(navMap[i].id);
+                if (!el) continue;
+                if (el.getBoundingClientRect().top <= probeY) {
+                    matchedHref = navMap[i].href;
+                    break;
+                }
+            }
+        }
+
+        if (matchedHref) {
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href') || '';
+                link.classList.toggle('active', href === matchedHref);
+            });
+        }
+    }
+
     window.addEventListener('scroll', () => {
         const top = window.scrollY;
 
@@ -31,20 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             header.classList.toggle('sticky', top > 80);
         }
 
-        // Section Highlighting
-        sections.forEach(sec => {
-            const offset = sec.offsetTop - 180;
-            const height = sec.offsetHeight;
-            const id = sec.getAttribute('id');
-
-            if (top >= offset && top < offset + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    const activeAnchor = document.querySelector(`header nav a[href*="${id}"]`);
-                    if (activeAnchor) activeAnchor.classList.add('active');
-                });
-            }
-        });
+        updateActiveNav();
 
         // Close mobile menu on scroll
         if (menuIcon && navbar) {
@@ -55,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update Journey Timeline Progress
         updateJourneyProgress();
     }, { passive: true });
+    updateActiveNav();
 
     /* ========================================================
        3. RESUME DROPDOWN & BATCH DOWNLOAD
