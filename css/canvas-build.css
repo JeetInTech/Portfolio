@@ -573,18 +573,28 @@ body.cb-active .life-reel-card:hover {
     .cb-hero-frame-tag,
     .cb-hover-box,
     .cb-gap,
-    .cb-box-label {
+    .cb-box-label,
+    .cb-cursor {
         display: none !important;
+    }
+
+    body.cb-active .cosmic-role-tag {
+        display: block;
+        text-align: center;
+        font-size: 1.05rem;
+        letter-spacing: 0.12em;
+        white-space: normal;
+        line-height: 1.5;
+    }
+
+    body.cb-active .cosmic-role-tag .star-sparkle {
+        display: inline;
+        margin-right: 4px;
     }
 
     body.cb-active.cb-hero-settled .cosmic-content::before,
     body.cb-active.cb-hero-settled .cosmic-content::after {
         display: none;
-    }
-
-    .cb-cursor-tag {
-        font-size: 8px;
-        padding: 2.5px 5px;
     }
 }
 

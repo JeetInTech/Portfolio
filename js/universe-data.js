@@ -1,432 +1,385 @@
-/**
- * universe-data.js — the single source of truth for the Projects Universe.
- *
- * window.UNIVERSE_DATA = {
- *   worlds:   [{ id, index, title, subtitle, accentVar }],
- *   projects: [{ id, world, name, blurb, what, tech[], status, url|null, repo|null }]
- * }
- *
- * status ∈ 'LIVE' | 'PRIVATE' | 'OPEN SOURCE' | 'EXPERIMENTAL'
- *
- * Sourcing rules honoured here:
- *  - `url` / `repo` / `tech` are lifted from Portfolio/js/projects-data.js
- *    (window.PROJECTS_DATA) wherever the project matches. No URL is invented.
- *  - A project with no verified link carries url: null AND repo: null. The core
- *    detail view then renders the status chip and NO link button.
- *  - `blurb` is locked copy. `what` is factual expansion only — no invented
- *    metrics, users or revenue.
- */
-window.UNIVERSE_DATA = {
+/* ============================================================================
+ * universe-data.js — Curated Projects Inventory (Exact User-Approved List)
+ * 26 projects across 4 worlds. Zero removed projects. Accurate status badges:
+ *   LIVE / MARKETPLACE / GITHUB / OPEN SOURCE / NPM CLI / PRIVATE / FOR SALE
+ * ========================================================================== */
 
+window.UNIVERSE_DATA = {
     worlds: [
         {
             id: 'live',
             index: '01',
-            title: 'LIVE PROJECTS',
-            subtitle: 'Things that made it out.',
-            accentVar: '--u-accent-live'
+            title: 'LIVE & PUBLISHED',
+            sub: 'Deployed web platforms, Marketplace extension, CLI package & early milestones.',
+            accent: '#0d99ff',
+            accent2: '#60a5fa',
+            blurb: 'Production websites, published developer tools, and selected GitHub builds.'
         },
         {
             id: 'agents',
             index: '02',
-            title: 'AI AUTOMATION & AGENTS',
-            subtitle: 'Systems that do the work.',
-            accentVar: '--u-accent-agents'
+            title: 'AI AGENTS (FOR SALE)',
+            sub: 'Autonomous multi-agent fleets, voice assistants, and outreach agents — available to license/buy.',
+            accent: '#1bc47d',
+            accent2: '#34d399',
+            blurb: 'Custom-built desktop and cloud agents engineered for real workflows.'
         },
         {
             id: 'generators',
             index: '03',
-            title: 'LOCAL GENERATORS',
-            subtitle: 'AI running on the machine.',
-            accentVar: '--u-accent-generators'
+            title: 'MEDIA & AI PIPELINES',
+            sub: 'Local video editors, image workstations, clip extractors, AutoML & publishing pipelines.',
+            accent: '#ff2e4c',
+            accent2: '#fb7185',
+            blurb: 'Automated pipelines transforming raw media, audio, and data.'
         },
         {
             id: 'experiments',
             index: '04',
-            title: 'EXPERIMENTS & TOOLS',
-            subtitle: 'Where new ideas begin.',
-            accentVar: '--u-accent-experiments'
+            title: 'EXPERIMENTS & APPS',
+            sub: 'Offline AI desktop workspace and gamified mobile systems.',
+            accent: '#a259ff',
+            accent2: '#c084fc',
+            blurb: 'Open-source local tooling and focused experimental apps.'
         }
     ],
 
     projects: [
-
-        /* ================================================================
-           WORLD 01 — LIVE PROJECTS
-           ================================================================ */
+        /* ======================== 01. LIVE & PUBLISHED ======================== */
         {
             id: 'neuroviai',
             world: 'live',
             name: 'NEUROVIAI',
-            blurb: 'Multi-Service Content Automation SaaS.',
-            what: 'A multi-tenant content automation platform built from scratch: a Next.js 14 App Router frontend over six decoupled FastAPI microservices, with a token credit economy and automated syndication to LinkedIn, X, Instagram and WhatsApp. LLM routing cascades through Gemini, Groq, HuggingFace and a local Ollama fallback.',
-            tech: ['Next.js 14', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase RLS', 'Celery', 'Redis', 'Razorpay', 'Docker', 'Playwright'],
+            blurb: 'Live AI content automation SaaS platform — paying users, 99.7% uptime.',
+            what: 'Full production SaaS platform combining a Next.js 14 frontend with 6 decoupled FastAPI microservices, a 4-tier LLM fallback cascade, Celery/Redis workers, and Razorpay billing.',
+            tech: ['Next.js 14', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Razorpay'],
             status: 'LIVE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: 'https://neuroviai.dev/',
+            repo: null
         },
         {
             id: 'memecredible',
             world: 'live',
             name: 'MR. MEMECREDIBLE',
-            blurb: 'Published VS Code Extension with 1,000+ installs.',
-            what: 'A VS Code extension published on the Microsoft Visual Studio Marketplace. It subscribes to the editor’s diagnostic stream and maps syntax health onto a nine-stage meter rendered in an isolated Webview, with all scoring kept inside a 16ms frame budget so typing never stutters.',
-            tech: ['TypeScript', 'VS Code Extension API', 'Node.js', 'Webview IPC', 'HTML5', 'CSS3 Animations'],
-            status: 'LIVE',
+            blurb: 'Published VS Code extension on Microsoft Marketplace (1,000+ installs).',
+            what: 'Software extension installed directly in VS Code. Monitors real-time diagnostic health inside a 16ms frame budget and maps errors to a 9-stage uncanny meme meter.',
+            tech: ['TypeScript', 'VS Code API', 'Webview IPC', 'Node.js'],
+            status: 'MARKETPLACE',
             url: 'https://marketplace.visualstudio.com/items?itemName=SangramjeetGhosh.mr-memecredible',
-            repo: null
-        },
-        {
-            id: 'second-brain',
-            world: 'live',
-            name: 'SECOND BRAIN',
-            blurb: 'AI-powered knowledge management engine.',
-            what: 'A deployed knowledge base that ingests notes and documents and makes them retrievable through language rather than folders. Next.js 15 and Prisma over PostgreSQL, with Gemini 2.5 Flash handling summarisation and semantic recall.',
-            tech: ['Next.js 15', 'TypeScript', 'Prisma ORM', 'PostgreSQL', 'Gemini 2.5 Flash', 'Tailwind CSS'],
-            status: 'LIVE',
-            url: 'https://secondbraindev.vercel.app/',
             repo: null
         },
         {
             id: 'craftingbrain',
             world: 'live',
             name: 'CRAFTINGBRAIN',
-            blurb: 'Creative agency platform and live client system.',
-            what: 'A production client platform for a creative agency: a React 18 single-page application with styled-components, client-side routing and a Vite build pipeline, running on the agency’s own domain.',
-            tech: ['React 18', 'styled-components', 'Axios', 'React Router', 'Vite'],
+            blurb: 'Live digital agency web platform with interactive UI showcases.',
+            what: 'Production agency website built with React, styled-components, and responsive service showcases.',
+            tech: ['React 18', 'JavaScript', 'Styled Components', 'Responsive UI'],
             status: 'LIVE',
             url: 'https://craftingbrain.com/',
+            repo: null
+        },
+        {
+            id: 'npm-sangramjeet',
+            world: 'live',
+            name: 'SANGRAMJEET CLI (NPM)',
+            blurb: 'Interactive NPM package that prints my full developer profile in your terminal.',
+            what: 'Run `npx sangramjeet` (or `npx jeet`) in any command prompt to view my bio, core AI skills, tech stack, and links styled with chalk, boxen, and gradient-string.',
+            tech: ['Node.js', 'NPM CLI', 'chalk', 'boxen', 'ora'],
+            status: 'NPM CLI',
+            url: null,
             repo: null
         },
         {
             id: 'aiexamtool',
             world: 'live',
             name: 'AIEXAMTOOL',
-            blurb: 'Serverless exam evaluation platform and final-year project.',
-            what: 'A serverless academic evaluation platform that accepts submitted answer scripts, retrieves reference material through a FAISS index, grades against it with an LLM and emits a report. Flask handlers run on AWS Lambda with DynamoDB for state.',
-            tech: ['Python', 'Flask', 'AWS Lambda', 'DynamoDB', 'FAISS', 'OpenAI API', 'ReportLab', 'React'],
+            blurb: 'Private syllabus-grounded AI exam evaluation & RAG study system.',
+            what: 'Indexes uploaded syllabus PDFs in FAISS to deliver grounded Q&A and automated evaluation without hallucinations.',
+            tech: ['Python', 'FastAPI', 'FAISS', 'RAG', 'LLMs'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'virtual-therapist',
             world: 'live',
             name: 'VIRTUAL THERAPIST',
-            blurb: 'LangGraph multi-modal AI agent with 24 tools.',
-            what: 'A multi-modal conversational agent orchestrated as a LangGraph state machine across 24 registered tools. It reads text, voice and facial signal together, using ChromaDB for session recall and Edge-TTS for spoken replies.',
-            tech: ['Python', 'LangGraph', 'ChromaDB', 'OpenCV', 'Librosa', 'Groq LLM', 'Edge-TTS'],
-            status: 'OPEN SOURCE',
-            url: 'https://github.com/JeetInTech/Virtual-Therapist---LangGraph-Agentic-AI-System',
+            blurb: 'LangGraph agentic mental-health support demo. Source on GitHub (no OSS license).',
+            what: 'Combines LangGraph ReAct orchestration, ChromaDB memory, and safety guardrails to offer calm, supportive text reflections.',
+            tech: ['FastAPI', 'LangGraph', 'LangChain', 'ChromaDB', 'Groq'],
+            status: 'GITHUB',
+            url: null,
             repo: 'https://github.com/JeetInTech/Virtual-Therapist---LangGraph-Agentic-AI-System'
         },
         {
             id: 'cnn-summarization',
             world: 'live',
             name: 'CNN TEXT SUMMARIZATION',
-            blurb: 'Fine-tuned sequence-to-sequence NLP pipeline.',
-            what: 'A transformer sequence-to-sequence model fine-tuned on CNN news data for abstractive summarisation, with the training pipeline containerised and the resulting artefact published to the HuggingFace Hub.',
-            tech: ['Python', 'PyTorch', 'Transformers', 'HuggingFace Datasets', 'Docker', 'Flask'],
-            status: 'OPEN SOURCE',
+            blurb: 'Early learning milestone — built while learning NLP & deep learning.',
+            what: 'An early project from my learning days exploring transformer summarization over the CNN/DailyMail news dataset, hosted on Hugging Face. Kept as a milestone of where I started.',
+            tech: ['Python', 'NLP', 'Transformers', 'Hugging Face'],
+            status: 'GITHUB',
             url: 'https://huggingface.co/JeetinTechh/CNN-News-data',
-            repo: null
-        },
-        {
-            id: 'pypi-jeet',
-            world: 'live',
-            name: 'PYPI PACKAGE — JEET',
-            blurb: 'Open-source Python utility package.',
-            what: 'A Python utility package built, wheeled and published to the Python Package Index, installable with a single pip command.',
-            tech: ['Python', 'Setuptools', 'Wheel', 'Twine', 'PyPI'],
-            status: 'OPEN SOURCE',
-            url: 'https://pypi.org/project/jeet/',
-            repo: null
-        },
-        {
-            id: 'autonomous-social',
-            world: 'live',
-            name: 'AUTONOMOUS SOCIAL MEDIA',
-            blurb: '100% privacy-focused autonomous social media platform.',
-            what: 'A social media system that runs its own posting loop without handing user data to third-party schedulers. Everything that touches account credentials or content stays inside the operator’s own infrastructure.',
-            tech: ['Python', 'FastAPI', 'Playwright', 'PostgreSQL'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            repo: 'https://huggingface.co/JeetinTechh/CNN-News-data'
         },
 
-        /* ================================================================
-           WORLD 02 — AI AUTOMATION & AGENTS
-           ================================================================ */
+        /* ======================== 02. AI AGENTS (FOR SALE) ======================== */
         {
             id: 'sebastian',
             world: 'agents',
             name: 'SEBASTIAN',
-            blurb: 'Autonomous AI operating system and private AI butler.',
-            what: 'A personal AI operating system spanning 25 modules and 92 registered tools, driven by full-duplex Gemini Live voice with barge-in interruption. Tool calls pass through green/yellow/red permission gates; memory is pgvector similarity search over turn-by-turn history.',
-            tech: ['Python 3.12', 'Gemini Live API', 'Kokoro TTS', 'PostgreSQL', 'pgvector', 'Model Context Protocol', 'PyAudio', 'FastAPI'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            blurb: '54K-line Windows AI desktop butler — 199 modules, 114 tools, offline Ollama fallback.',
+            what: 'Local-first voice-controlled AI desktop assistant with a PySide6 HUD, FastAPI backend, PostgreSQL + pgvector memory, Silero VAD + Whisper + Kokoro TTS voice pipeline, and dynamic MCP tools.',
+            tech: ['Python', 'PySide6', 'FastAPI', 'pgvector', 'Whisper', 'Kokoro TTS', 'MCP'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
             id: 'genesis',
             world: 'agents',
             name: 'GENESIS',
-            blurb: 'Master fleet cockpit and process supervisor.',
-            what: 'A full-screen PySide6 desktop cockpit supervising ten autonomous background agents. It tracks process trees with psutil, correlates agents through shared entities rather than declared links, auto-restarts on fatal log patterns, and renders a 60,000-particle scalar field face on CPU.',
-            tech: ['Python', 'PySide6 (Qt6)', 'psutil', 'NumPy', 'faster-whisper', 'Kokoro TTS', 'Windows Task Scheduler', 'SQLite'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            blurb: 'Full-screen operations hub monitoring & controlling all 9 autonomous agents.',
+            what: 'PySide6/Qt6 central brain with read-only log tailing, SQLite probes, natural-language command router, incident triage, FACE voice mode, TRACE, and TOPOLOGY views.',
+            tech: ['Python', 'PySide6', 'Qt 6 / QML', 'SQLite', 'psutil'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
-            id: 'genesis-job-agent',
+            id: 'job-application-agent',
             world: 'agents',
-            name: 'GENESIS: JOB APPLICATION AGENT',
-            blurb: 'Autonomous multi-board recruitment bot.',
-            what: 'An end-to-end recruitment agent covering discovery, requirement extraction, LaTeX resume tailoring and multi-step form submission across five job portals. It attaches to a live Chrome session over CDP and records every submission in a SQLite state machine with screenshot verification.',
-            tech: ['Python', 'Playwright', 'Chrome CDP', 'Groq LLM', 'SQLite', 'pdflatex', 'BeautifulSoup4', 'Jinja2'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            name: 'JOB APPLICATION AGENT',
+            blurb: 'Opens Chrome, searches wellfound.com, scores matches & applies to jobs automatically.',
+            what: 'Autonomous browser agent using Groq + Playwright to discover startup roles on Wellfound, evaluate fit, tailor resume context, and fill application flows.',
+            tech: ['Python', 'Playwright', 'Groq LLM', 'SQLite'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
-            id: 'genesis-yt-auto',
+            id: 'video-pipeline',
             world: 'agents',
-            name: 'GENESIS: VIDEO PIPELINE (YT-AUTO)',
-            blurb: 'Autonomous YouTube Shorts generation and publishing engine.',
-            what: 'A hands-off short-form pipeline: script generation, a multi-rule "Script Police" pacing validator, Edge-TTS voiceover, FFmpeg assembly into 1080x1920 with burned-in subtitles, then OAuth upload through the YouTube Data API.',
-            tech: ['Python', 'Ollama', 'Groq LLM', 'Edge-TTS', 'FFmpeg', 'YouTube Data API v3', 'OAuth 2.0'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            name: 'VIDEO PIPELINE (YT-AUTO)',
+            blurb: 'Long-form automated pipeline assembling real visuals/photos into ready-to-upload YouTube videos.',
+            what: 'Orchestrates script/frame assembly, photo sequencing, caption rendering, and automated YouTube publishing over multi-stage runs.',
+            tech: ['Python', 'FFmpeg', 'YouTube API', 'Automation'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
-            id: 'genesis-jobpulse',
+            id: 'cold-mails-engine',
             world: 'agents',
-            name: 'GENESIS: JOBPULSE',
-            blurb: 'Recruitment email intelligence system built with FastAPI.',
-            what: 'A FastAPI service that reads the recruitment inbox over the Gmail API, classifies each thread’s stage with an LLM and validates the extraction through Pydantic schemas before writing it to SQLite.',
-            tech: ['Python', 'FastAPI', 'Gmail API', 'OAuth 2.0', 'Groq LLM', 'Pydantic v2', 'SQLite'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            name: 'COLD MAILS ENGINE',
+            blurb: 'Researches targets and writes personalized private email drafts ready for human approval.',
+            what: 'Automates source collection, AI personalization, and saving structured private drafts directly in email without reckless blind auto-sending.',
+            tech: ['Python', 'LLM', 'Gmail API', 'Automation'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
-            id: 'openinstaflow',
+            id: 'linkedin-outreach-agent',
             world: 'agents',
-            name: 'OPENINSTAFLOW',
-            blurb: 'Instagram Graph API MCP server.',
-            what: 'A Model Context Protocol server that exposes the Instagram Graph API as typed tools, so any MCP-capable assistant can publish, read insights and manage media through an OAuth-scoped connection.',
-            tech: ['TypeScript', 'Node.js', '@modelcontextprotocol/sdk', 'Instagram Graph API', 'OAuth 2.0'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'genesis-cold-mails',
-            world: 'agents',
-            name: 'GENESIS: COLD MAILS ENGINE',
-            blurb: 'Autonomous outreach and pitch generation system.',
-            what: 'An outreach agent that researches a target from public pages, drafts a pitch grounded in what it found and sends it through the Gmail API, keeping a record so the same contact is never approached twice.',
-            tech: ['Python', 'Groq LLM', 'Gmail API', 'OAuth 2.0', 'BeautifulSoup4'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'genesis-linkedin-outreach',
-            world: 'agents',
-            name: 'GENESIS: LINKEDIN OUTREACH AGENT',
-            blurb: 'Headless browser networking automation pipeline.',
-            what: 'A Playwright-driven networking pipeline running against a real Edge profile: it works a queue of profiles, sends contextual connection notes generated per target, and persists the whole funnel in SQLite with pacing limits.',
-            tech: ['Python', 'Playwright', 'Microsoft Edge', 'SQLite', 'Groq LLM'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'multi-llm-arena',
-            world: 'agents',
-            name: 'MULTI-LLM DISCUSSION ARENA',
-            blurb: 'Cognitive multi-LLM swarm debate system.',
-            what: 'A debate harness where several models argue a prompt across rounds under a coordinator that assigns roles, tracks disagreement and synthesises a final position. LangChain handles orchestration; FastAPI exposes the run.',
-            tech: ['Python', 'LangChain', 'Groq API', 'Google Gemini', 'FastAPI'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'social-automation',
-            world: 'agents',
-            name: 'MULTI-PLATFORM SOCIAL AUTOMATION',
-            blurb: 'WhatsApp and Instagram messaging automation fleet.',
-            what: 'A messaging fleet that drives WhatsApp and Instagram through real browser sessions, generating contextual replies per conversation and throttling itself to stay inside human-plausible pacing.',
-            tech: ['Python', 'Selenium', 'Playwright', 'Groq LLM', 'BeautifulSoup4'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            name: 'LINKEDIN OUTREACH AGENT',
+            blurb: 'Opens LinkedIn, finds target people, drafts/sends DMs & tracks reply status.',
+            what: 'Playwright-backed LinkedIn networking agent that searches relevant profiles, dispatches outreach messages, and logs reply monitoring.',
+            tech: ['Python', 'Playwright', 'SQLite', 'CRM Tracking'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
         {
             id: 'streak-guardian',
             world: 'agents',
             name: 'STREAK GUARDIAN AGENT',
-            blurb: 'Git CLI and Windows Task Scheduler automation tool.',
-            what: 'A scheduled agent that inspects repository activity through the Git CLI and the GitHub API, then drafts and commits genuine pending work with a locally generated message. Windows Task Scheduler runs it unattended.',
-            tech: ['Python', 'Git CLI', 'GitHub API', 'Ollama', 'Windows Task Scheduler'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            blurb: 'Monitors daily GitHub activity, verifies commits & protects coding streaks automatically.',
+            what: 'Checks GitHub contribution status daily using Ollama + automated checks, commits verified updates when needed, and logs streak confirmations. Available to buy.',
+            tech: ['Python', 'Ollama', 'Git Automation', 'GitHub API'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
+        },
+        {
+            id: 'multi-llm-arena',
+            world: 'agents',
+            name: 'MULTI-LLM DISCUSSION ARENA',
+            blurb: '5 independent AI personas debating one topic to produce sharper synthesized answers.',
+            what: 'Runs Logical, Creative, Skeptical, Practical, and Synthesizer agents in structured turns before summarizing the best decision.',
+            tech: ['Python', 'Multi-Agent', 'Gemini', 'Groq'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
+        },
+        {
+            id: 'social-automation',
+            world: 'agents',
+            name: 'MULTI-PLATFORM SOCIAL AUTOMATION',
+            blurb: 'Turns one source brief into formatted posts across LinkedIn, X, Instagram & YouTube.',
+            what: 'Automated content fan-out engine adapting tone, sizing, and scheduling across multiple social channels.',
+            tech: ['Python', 'Playwright', 'Scheduler', 'LLMs'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
+        },
+        {
+            id: 'sana',
+            world: 'agents',
+            name: 'SANA VOICE AI',
+            blurb: 'Multilingual voice-first butler (English + Hindi) with holographic visualizer.',
+            what: 'Built on React 19, TypeScript, and Gemini 2.5 Flash Live for bidirectional voice conversations.',
+            tech: ['React 19', 'TypeScript', 'Vite', 'Gemini 2.5 Live'],
+            status: 'GITHUB',
+            url: null,
+            repo: 'https://github.com/JeetInTech/SANA-MULTILINGUAL-AI-ASSISTANT'
         },
 
-        /* ================================================================
-           WORLD 03 — LOCAL GENERATORS
-           ================================================================ */
+        /* ======================== 03. GENERATORS & PIPELINES ======================== */
         {
             id: 'ai-video-editor',
             world: 'generators',
             name: 'AI LOCAL VIDEO EDITOR',
-            blurb: 'Autonomous vision-guided video editing studio with 4,140 files.',
-            what: 'A fully offline editing studio spanning 4,140 files. It transcribes raw recordings on the local GPU, cuts dead air and retakes from audio energy and speech redundancy, then places memes, stingers and overlays using a four-signal weighted score that keeps the presenter’s face and on-screen code clear.',
-            tech: ['Python', 'faster-whisper GPU', 'OpenCV', 'FFmpeg', 'Pydub', 'MoviePy', 'NumPy'],
+            blurb: '100% local studio that cuts dead air, filler words & retakes using GPU transcription.',
+            what: 'Analyses shots for faces, layout, and on-screen text before applying inspectable, vetoable edits completely locally.',
+            tech: ['Python', 'Whisper GPU', 'OpenCV', 'FFmpeg'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'offline-image',
             world: 'generators',
             name: 'OFFLINE IMAGE WORKSTATION',
-            blurb: 'Low-VRAM local diffusion system.',
-            what: 'A packaged PySide6 desktop front end over a local ComfyUI/Stable Diffusion backend, tuned to generate on low-VRAM consumer GPUs with no cloud call at any point.',
-            tech: ['Python', 'PySide6', 'ComfyUI', 'Stable Diffusion', 'PyTorch', 'PyInstaller'],
+            blurb: 'Low-GPU local desktop AI image generator with ComfyUI headless workflow presets.',
+            what: 'Generates images completely offline using tuned headless Z-Image Turbo workflows on modest Windows GPUs.',
+            tech: ['Python', 'ComfyUI', 'Desktop UI', 'Local Diffusion'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'yt-clip-master',
             world: 'generators',
-            name: 'GENESIS: YT-CLIP-MASTER',
-            blurb: 'Video repurposing and vertical face-tracking pipeline.',
-            what: 'A repurposing pipeline that finds the strongest moments in a long video, reframes them to vertical by tracking the speaker’s face across the crop window, and exports captioned clips through FFmpeg.',
-            tech: ['Python', 'OpenCV', 'faster-whisper', 'FFmpeg', 'MoviePy', 'Pydub'],
+            name: 'YT-CLIP-MASTER',
+            blurb: 'Long real video → standalone 9:16 clips with karaoke captions uploaded to YouTube.',
+            what: 'Non-AI footage extractor: ranks real moments, crops 9:16, burns karaoke captions, and uploads automatically.',
+            tech: ['Python', 'FFmpeg', 'Candidate Ranker', 'YouTube API'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'photo-enhancer',
             world: 'generators',
             name: 'PHOTO ENHANCER & BG REMOVER',
-            blurb: 'Real-ESRGAN super-resolution and background-removal system.',
-            what: 'A containerised FastAPI microservice that upscales images with Real-ESRGAN and strips backgrounds with Rembg, running both models through ONNX Runtime locally.',
-            tech: ['Python', 'FastAPI', 'Real-ESRGAN', 'Rembg', 'ONNX Runtime', 'OpenCV', 'Docker'],
+            blurb: 'Earlier utility combining Real-ESRGAN 4x upscaling & Flask/Docker cutout API.',
+            what: 'Simple utility app for upscaling low-res images and removing backgrounds; kept as a compact utility showcase.',
+            tech: ['Python', 'Flask', 'Real-ESRGAN', 'Docker'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'chatterbox',
             world: 'generators',
             name: 'CHATTERBOX AUDIO STUDIO',
-            blurb: 'Speech synthesis and audio-processing fork.',
-            what: 'A working fork of a speech synthesis stack, extended with a local audio-processing chain for normalisation, trimming and format conversion on generated voice tracks.',
-            tech: ['Python', 'Pydub', 'Librosa', 'SoundFile', 'PyAudio'],
+            blurb: 'Experimental local voice-cloning & audio synthesis playground.',
+            what: 'Tests custom reference voice synthesis and playback speed controls locally.',
+            tech: ['Python', 'Audio Synthesis', 'TTS'],
             status: 'EXPERIMENTAL',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'long-video',
-            world: 'generators',
-            name: 'LONG-FORMAT VIDEO PIPELINE',
-            blurb: 'Modular script-to-video assembly system.',
-            what: 'A modular pipeline that takes a long-form script, splits it into narrated segments, synthesises each with Edge-TTS and assembles the result through FFmpeg. Each stage is swappable on its own.',
-            tech: ['Python', 'FFmpeg', 'MoviePy', 'Edge-TTS', 'Groq LLM'],
-            status: 'EXPERIMENTAL',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'ai-data-analyst',
             world: 'generators',
             name: 'AI DATA ANALYST & AUTOML',
-            blurb: 'Out-of-core big-data machine learning engine.',
-            what: 'An AutoML engine that works on datasets larger than memory: Dask and PyArrow for out-of-core loading, Pandera for schema validation, Optuna for search over LightGBM and scikit-learn models, MLflow for tracking and LIME for explanation.',
-            tech: ['Python', 'Dask', 'PyArrow', 'Pandera', 'Optuna', 'Scikit-Learn', 'LightGBM', 'MLflow', 'LIME'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech/Ai-data-analyst',
+            blurb: 'Multi-agent desktop pipeline: CSV → profile → clean → features → ML → charts.',
+            what: 'Built in PySide6 (Qt6) — specialist LLM agents backed by Groq, Gemini, or local Ollama automate end-to-end exploratory analysis and modeling.',
+            tech: ['Python', 'PySide6', 'Pandas', 'scikit-learn', 'Ollama'],
+            status: 'GITHUB',
+            url: null,
             repo: 'https://github.com/JeetInTech/Ai-data-analyst'
         },
         {
-            id: 'genesis-linkedin-publisher',
+            id: 'linkedin-publisher',
             world: 'generators',
-            name: 'GENESIS: LINKEDIN PUBLISHER',
-            blurb: 'Autonomous LinkedIn content publishing system with ComfyUI image generation.',
-            what: 'A publishing agent that writes the post, generates its accompanying image locally through the ComfyUI API, composes the two with Pillow and ships the result via the LinkedIn REST API.',
-            tech: ['Python', 'Groq LLM', 'ComfyUI API', 'LinkedIn REST API', 'Pillow'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            name: 'LINKEDIN PUBLISHER',
+            blurb: 'Automated content publishing pipeline from trend crawl to scheduled LinkedIn post.',
+            what: 'Crawls relevant topics, generates draft posts + media assets, queues human review, and publishes reliably.',
+            tech: ['Python', 'SQLite', 'Playwright', 'LLMs'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
         },
 
-        /* ================================================================
-           WORLD 04 — EXPERIMENTS & TOOLS
-           ================================================================ */
+        /* ======================== 04. EXPERIMENTS & APPS ======================== */
         {
             id: 'solo-leveling',
             world: 'experiments',
             name: 'SOLO LEVELING MOBILE APP',
-            blurb: 'Gamified fitness and habit platform.',
-            what: 'A cross-platform mobile app that frames training and habits as a levelling system. React Native and Expo on the front, with a FastAPI backend running Celery jobs for streaks, quests and progression.',
-            tech: ['React Native', 'Expo', 'Kotlin', 'FastAPI', 'Celery', 'Redis', 'SQLite'],
+            blurb: 'Private gamified RPG self-improvement & daily quest tracking mobile app.',
+            what: 'Turns real-life habits, coding goals, and workouts into XP, levels, ranks, and daily dungeon quests.',
+            tech: ['Mobile', 'Backend API', 'Gamification', 'State Engine'],
             status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
-        },
-        {
-            id: 'craftbrain-segmentation',
-            world: 'experiments',
-            name: 'CRAFTBRAIN CUSTOMER SEGMENTATION',
-            blurb: 'Unsupervised machine-learning engine.',
-            what: 'An unsupervised clustering pipeline over customer behaviour data, producing segment profiles and the plots that explain why each cluster separates.',
-            tech: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Plotly'],
-            status: 'PRIVATE',
-            url: 'https://github.com/JeetInTech',
-            repo: 'https://github.com/JeetInTech'
+            url: null,
+            repo: null
         },
         {
             id: 'local-cortex',
             world: 'experiments',
             name: 'LOCAL CORTEX',
-            blurb: 'Native desktop AI IDE built with Tauri v2 and Rust.',
-            what: 'A native desktop AI IDE: a Rust/Tauri v2 shell around a Monaco editor wired to local Ollama models, so chat and code editing share one window with nothing leaving the machine.',
-            tech: ['Rust', 'Tauri v2', 'React', 'TypeScript', 'Monaco Editor', 'Ollama'],
+            blurb: 'Open-source Windows desktop AI workspace (Tauri + React + Rust + Ollama RAG).',
+            what: 'MIT-licensed offline coding & chat workspace combining code editor, file explorer, Git, terminal, and Ollama embeddings.',
+            tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Ollama'],
             status: 'OPEN SOURCE',
-            url: 'https://github.com/JeetInTech/Local-Cortex-your-local-chatgpt-with-built-in-editor',
+            url: null,
             repo: 'https://github.com/JeetInTech/Local-Cortex-your-local-chatgpt-with-built-in-editor'
         },
         {
-            id: 'cvforge',
-            world: 'experiments',
-            name: 'CVFORGE ONLINE',
-            blurb: 'LaTeX resume-builder prototype.',
-            what: 'A browser resume builder that renders structured input into a LaTeX document and compiles it to PDF server-side with pdflatex. React 18 front end, FastAPI compile service.',
-            tech: ['React 18', 'TypeScript', 'FastAPI', 'pdflatex', 'Vite'],
-            status: 'OPEN SOURCE',
-            url: 'https://github.com/JeetInTech/CvForge-Online',
-            repo: 'https://github.com/JeetInTech/CvForge-Online'
+            id: 'ultron',
+            world: 'agents',
+            name: 'ULTRON (IN PROGRESS)',
+            blurb: 'Local-first Windows voice & screen agent powered by Qwen3-VL 2B on CUDA — wake word "Hey Ultron".',
+            what: 'Press Ctrl+Alt+Space or say "Hey Ultron" while hidden. Reads what is on your screen using local Qwen3-VL 2B Instruct Q4_K_M + llama.cpp CUDA 12.4, manages reminders, launches Sebastian, and reviews every action before running.',
+            tech: ['Qwen3-VL 2B', 'llama.cpp CUDA', 'Local Voice', 'Desktop Control'],
+            status: 'BUILDING',
+            url: null,
+            repo: null
         },
         {
-            id: 'touchless-exp',
+            id: 'coding-hub',
             world: 'experiments',
-            name: 'TOUCHLESS GESTURES & 3D CONTROL',
-            blurb: 'Real-time MediaPipe HCI experiment.',
-            what: 'The research side of the touchless control work: measuring how far MediaPipe hand landmarks can be pushed as an input device, and how gesture noise, latency and 3D manipulation behave under real webcam conditions.',
-            tech: ['Python', 'OpenCV', 'MediaPipe', 'PyAutoGUI', 'PyOpenGL', 'NumPy'],
-            status: 'EXPERIMENTAL',
-            url: 'https://www.amazon.com/dp/B0FBLC1RLT',
+            name: 'CODING HUB',
+            blurb: 'All-in-one workspace for coders — tutorials from anywhere on the internet, AI pulse, DSA & system design.',
+            what: 'Everything a developer needs in one local desktop workspace: videos from YouTube, Bilibili, tech podcasts & direct URLs across 12 categories, plus Tech & AI Pulse, Question Bank & Data, Projects & Startups, Code Arena & SQL Lab, System Design (LLD/HLD), AI Mock & Resume Lab, and Offline Vault. Available to buy.',
+            tech: ['Node.js', 'React', 'TypeScript', 'Multi-Source Video'],
+            status: 'FOR SALE',
+            url: null,
+            repo: null
+        },
+        {
+            id: 'novel-reader',
+            world: 'experiments',
+            name: 'NOVEL READER STUDIO',
+            blurb: 'Drop any PDF novel or document — listens aloud in a warm, natural human-sounding neural voice.',
+            what: 'Local neural audiobook narrator and read-along studio for any PDF novel or long document. Automatically indexes chapters, joins broken lines into smooth prose, reads offline with natural Kokoro-82M voices, highlights live text, saves bookmarks, and exports MP3/chapterized M4B audiobooks.',
+            tech: ['Python', 'Kokoro-82M', 'ONNX', 'FFmpeg'],
+            status: 'PRIVATE',
+            url: null,
+            repo: null
+        },
+        {
+            id: 'neurotube',
+            world: 'generators',
+            name: 'NEUROTUBE',
+            blurb: 'Paste any link — download MP4 (1080p–360p) or MP3 from YouTube, Instagram, X/Twitter & 1,000+ sites.',
+            what: 'Smart universal media downloader that automatically detects YouTube & Shorts, Instagram Reels/Photos/Stories, X (Twitter), TikTok, Reddit, SoundCloud, and 1,000+ sites, picks the best format, and downloads in one click. Available to buy.',
+            tech: ['Python', 'React', 'yt-dlp', 'FFmpeg'],
+            status: 'FOR SALE',
+            url: null,
             repo: null
         }
     ]

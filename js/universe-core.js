@@ -739,10 +739,65 @@
             detailPanel.appendChild(mGrid);
         }
 
+        /* Project-specific real screenshot galleries inside Details drawer */
+        var DETAIL_MEDIA = {
+            genesis: [
+                { src: './images/demos/genesis/genesis-command.jpg', cap: 'Central Command — Particle Face & Fleet Monitor' },
+                { src: './images/demos/genesis/hub.png', cap: 'Live Operations Hub — 9 Agents Grid' },
+                { src: './images/demos/genesis/topology-mode.png', cap: 'Topology Mode — Inter-Agent Workflows' }
+            ],
+            sebastian: [
+                { src: './images/demos/genesis/sebastian-ui.jpg', cap: 'Sebastian Desktop HUD — Voice Controls & Metrics' }
+            ],
+            neurotube: [
+                { src: './images/demos/apps/neurotube.jpg', cap: 'NeuroTube — Universal Link Downloader (YouTube, IG, X & 1,000+ sites)' }
+            ],
+            'coding-hub': [
+                { src: './images/demos/apps/coding-hub.jpg', cap: 'Coding Hub — Complete Developer Video, DSA & AI Workspace' }
+            ],
+            'novel-reader': [
+                { src: './images/demos/apps/novel-reader.png', cap: 'Novel Reader Studio — Any PDF to Natural Human-Sounding Audiobook' }
+            ]
+        };
+
+        var DETAIL_PIPELINES = {
+            'ultron': ['Wake Word (Hey Ultron)', 'Qwen3-VL 2B Local Vision', 'Action Plan Review', 'Safe Windows Control'],
+            'coding-hub': ['Multi-Source Tutorials', 'Tech & AI Pulse Feeds', 'DSA & Interview Bank', 'Startup Blueprints'],
+            'novel-reader': ['Upload Any PDF / Novel', 'Clean Prose Reconstruction', 'Local Neural Female Voice', 'Read-Along & MP3/M4B Export'],
+            'neurotube': ['Paste Any URL (YT/IG/X)', 'Auto-Detect Site & Formats', 'Choose MP4 1080p or MP3', 'Instant Download'],
+            'job-application-agent': ['Open Chrome', 'Search wellfound.com', 'Match Score Check', 'Fill & Apply + Log DB'],
+            'video-pipeline': ['Photos & Source Clips', 'AI Shot Sequencing', 'FFmpeg Render MP4', 'YouTube Upload'],
+            'cold-mails-engine': ['Research Target', 'Generate Copy', 'Save Private Draft', 'Human Review'],
+            'linkedin-outreach-agent': ['Open LinkedIn', 'Find Target People', 'Send Intro DM', 'Track Replies'],
+            'linkedin-publisher': ['Crawl Topic Trends', 'Draft Post + Media', 'Review Queue', 'Publish Post'],
+            'ai-data-analyst': ['CSV Upload', 'Profile & Clean', 'Feature Eng', 'Train ML', 'Visual Charts'],
+            'aiexamtool': ['Syllabus PDF', 'FAISS Vector Index', 'Grounded RAG Check', 'Graded Answer'],
+            'virtual-therapist': ['Text Input', 'Safety Guardrails', 'LangGraph Agent', 'Calm Guidance'],
+            'npm-sangramjeet': ['Open CMD / Terminal', 'Run npx sangramjeet', 'Prints Profile Card', 'Quick Links'],
+            'cnn-summarization': ['News Article', 'Tokenizer', 'Transformer Model', 'Short Summary']
+        };
+
+        /* Gallery screenshots (e.g., Genesis hub/face/topology inside Details!) */
+        if (DETAIL_MEDIA[p.id]) {
+            detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Screenshots'));
+            var gal = el('div', 'u-detail__gallery');
+            DETAIL_MEDIA[p.id].forEach(function (item) {
+                var fig = el('figure', 'u-detail__shot');
+                var img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.cap;
+                img.loading = 'lazy';
+                fig.appendChild(img);
+                fig.appendChild(el('figcaption', null, item.cap));
+                gal.appendChild(fig);
+            });
+            detailPanel.appendChild(gal);
+        }
+
         detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'Overview'));
         detailPanel.appendChild(el('p', 'u-detail__what', (rich && rich.desc) || p.what));
 
-        /* Numbered system architecture breakdown */
+        /* Visual Pipeline Diagram (so every project shows how it works, not plain text) */
         if (rich && Array.isArray(rich.architecture) && rich.architecture.length) {
             detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'System Architecture'));
             var archList = el('div', 'u-detail__arch');
@@ -753,6 +808,17 @@
                 archList.appendChild(row);
             });
             detailPanel.appendChild(archList);
+        } else {
+            var flowSteps = DETAIL_PIPELINES[p.id] || (p.tech && p.tech.length >= 2 ? p.tech.slice(0, 4) : null);
+            if (flowSteps && flowSteps.length) {
+                detailPanel.appendChild(el('h3', 'u-detail__sectitle', 'How It Works (Pipeline)'));
+                var flow = el('div', 'u-detail__flow');
+                flowSteps.forEach(function (lbl, i) {
+                    flow.appendChild(el('span', 'u-detail__flow-node', (i + 1) + '. ' + lbl));
+                    if (i < flowSteps.length - 1) flow.appendChild(el('span', 'u-detail__flow-arrow', '→'));
+                });
+                detailPanel.appendChild(flow);
+            }
         }
 
         /* Engineering challenge highlight */
@@ -822,6 +888,7 @@
     function openDetail(p) {
         renderDetail(p);
         detail.hidden = false;
+        document.body.classList.add('us-detail-open');
         requestAnimationFrame(function () { detail.classList.add('is-open'); });
         detailState.open = true;
         detailState.keyHandler = trapFocus;
@@ -833,6 +900,7 @@
     function closeDetail() {
         if (!detailState.open) return;
         detail.classList.remove('is-open');
+        document.body.classList.remove('us-detail-open');
         if (detailState.keyHandler) detail.removeEventListener('keydown', detailState.keyHandler);
         detailState.open = false;
         var t = setTimeout(function () { detail.hidden = true; }, reduced() ? 0 : 400);
@@ -953,11 +1021,16 @@
         }
     }
 
+    var savedPortfolioScrollY = null;
+
     function applyRoute(r) {
         var inUniverse = r.name !== 'portal';
 
         /* --- page frame / universe visibility --- */
         if (inUniverse) {
+            if (savedPortfolioScrollY === null && current.name === 'portal') {
+                savedPortfolioScrollY = window.scrollY;
+            }
             universe.hidden = false;
             document.documentElement.classList.add('u-locked');
             document.body.classList.add('u-locked');
@@ -988,8 +1061,23 @@
             }
         });
         universe.classList.toggle('is-world', r.name === 'world' || r.name === 'project');
-        if (universe) universe.scrollTop = 0;
-        window.scrollTo(0, 0);
+
+        if (inUniverse) {
+            if (universe && r.name === 'universe') universe.scrollTop = 0;
+        } else {
+            // Restore the EXACT scroll spot / #projects section the user entered from!
+            var targetY = savedPortfolioScrollY;
+            savedPortfolioScrollY = null;
+            requestAnimationFrame(function () {
+                if (targetY !== null && targetY >= 0) {
+                    window.scrollTo({ top: targetY, behavior: 'instant' });
+                } else {
+                    var projSec = document.getElementById('projects');
+                    if (projSec) projSec.scrollIntoView({ behavior: 'instant', block: 'start' });
+                }
+                window.dispatchEvent(new Event('scroll'));
+            });
+        }
 
         if (r.world && (r.name === 'world' || r.name === 'project')) mountWorld(r.world);
 
@@ -1043,8 +1131,9 @@
     }
 
     function stepUp() {
-        if (current.name === 'project') go('#/world/' + current.world);
-        else if (current.name === 'world') {
+        if (current.name === 'project') {
+            go(document.body.classList.contains('us-active') ? '#/universe' : '#/world/' + current.world);
+        } else if (current.name === 'world') {
             var back = slots[current.world];
             go('#/universe');
             if (back) setTimeout(function () { back.button.focus(); }, reduced() ? 0 : 420);

@@ -1073,6 +1073,32 @@
        ====================================================================== */
     function init() {
         document.body.classList.add('cb-active');
+        // Remember scroll section when navigating to sub-pages (life.html / gallery.html)
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var href = a.getAttribute('href') || '';
+            if (href.indexOf('life.html') !== -1 || href.indexOf('gallery.html') !== -1) {
+                try { sessionStorage.setItem('portfolio_return_scroll', String(window.scrollY)); } catch (err) {}
+            }
+        }, true);
+
+        // Restore saved scroll spot if returning to index.html from a sub-page without a hash
+        if (!document.querySelector('.life-page') && !document.querySelector('.orbit-page') && !location.hash) {
+            try {
+                var savedY = sessionStorage.getItem('portfolio_return_scroll');
+                if (savedY !== null) {
+                    sessionStorage.removeItem('portfolio_return_scroll');
+                    var y = parseInt(savedY, 10);
+                    if (!isNaN(y) && y > 0) {
+                        requestAnimationFrame(function () {
+                            window.scrollTo({ top: y, behavior: 'instant' });
+                        });
+                    }
+                }
+            } catch (err) {}
+        }
+
         buildOverlay();
         initScrollProgress();
         initHoverInspector();

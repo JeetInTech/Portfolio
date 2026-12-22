@@ -610,23 +610,43 @@ body.u-locked {
 @media (max-width: 768px) {
     .nebula-figure-wrap {
         --nebula-tx: 0px;
+        max-width: 100%;
     }
     .nebula-hero-figure {
-        height: min(560px, 70vh);
+        height: min(500px, 66vh);
     }
     .nebula-hand-backdrop-aura {
-        width: 220px;
-        height: 220px;
+        width: 200px;
+        height: 200px;
+    }
+    .nebula-hand-orb-zone {
+        left: 82%;
+        top: 16%;
+        width: 112px;
+        height: 112px;
+    }
+    .nebula-interactive-hotspot {
+        width: 112px;
+        height: 112px;
     }
     .nebula-floating-beacon {
-        position: relative;
+        position: absolute;
         left: auto;
-        top: auto;
-        margin-top: 1.5rem;
+        right: -6px;
+        top: 112%;
+        margin-top: 0;
         transform: none;
+        white-space: normal;
+        max-width: min(268px, 76vw);
     }
     .beacon-glass-card {
-        padding: 12px 16px;
+        padding: 11px 14px;
+        width: min(256px, 74vw);
+        white-space: normal;
+    }
+    .beacon-title {
+        font-size: 13px;
+        line-height: 1.25;
     }
 }
 
@@ -1232,10 +1252,10 @@ body.u-locked {
     z-index: var(--u-z-detail);
     display: flex;
     justify-content: flex-end;
-    background: linear-gradient(90deg, rgba(3, 4, 7, 0.55), rgba(3, 4, 7, 0.94) 42%);
-    backdrop-filter: blur(6px);
+    background: rgba(3, 5, 10, 0.88);
     opacity: 0;
-    transition: opacity var(--u-d-scene) var(--u-ease-enter);
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity;
 }
 
 .u-detail[hidden] { display: none; }
@@ -1246,13 +1266,25 @@ body.u-locked {
     width: min(760px, 100%);
     height: 100%;
     padding: calc(var(--u-s7) + var(--u-s3)) clamp(var(--u-s3), 5vw, var(--u-s7)) var(--u-s6);
+    background: #070b12;
     overflow-y: auto;
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    contain: layout paint style;
     border-left: 1px solid var(--u-line-2);
-    transform: translateX(28px);
+    transform: translate3d(28px, 0, 0);
     opacity: 0;
-    transition: transform var(--u-d-scene) var(--u-ease-enter),
-                opacity var(--u-d-scene) var(--u-ease-enter);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.28s ease;
+    will-change: transform, opacity;
+}
+
+/* Pause decorative card pulses behind the open Details drawer for rock-solid 60fps */
+body.us-detail-open #u-showcase .mini-bars i,
+body.us-detail-open #u-showcase .vt-orb,
+body.us-detail-open #u-showcase .vt-rings i,
+body.us-detail-open #u-showcase .us-float-cursor {
+    animation-play-state: paused !important;
 }
 
 .u-detail.is-open .u-detail__panel { transform: none; opacity: 1; }
@@ -1668,4 +1700,57 @@ body.u-locked {
     font-size: 13px;
     line-height: 1.55;
     color: rgba(241, 245, 249, 0.9);
+}
+
+/* Visual screenshot gallery & horizontal pipeline inside Details drawer */
+.u-detail__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 12px 0 22px;
+}
+
+.u-detail__shot {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #04070d;
+}
+
+.u-detail__shot img {
+    width: 100%;
+    height: 148px;
+    object-fit: cover;
+    display: block;
+}
+
+.u-detail__shot figcaption {
+    padding: 6px 10px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    color: rgba(203, 213, 225, 0.85);
+}
+
+.u-detail__flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 22px;
+}
+
+.u-detail__flow-node {
+    padding: 7px 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(13, 153, 255, 0.38);
+    background: rgba(13, 153, 255, 0.08);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: #e2e8f0;
+}
+
+.u-detail__flow-arrow {
+    color: rgba(124, 201, 255, 0.75);
+    font-size: 12px;
 }
