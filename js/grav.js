@@ -197,7 +197,7 @@ function selectGravNode(key) {
             '<span class="term-grav-key">  achievements</span><span class="term-grav-val">Recognition, VS Code ext, published book</span>\n' +
             '<span class="term-grav-key">  contact     </span><span class="term-grav-val">Clickable email &amp; socials</span>\n' +
             '<span class="term-grav-key">  resume      </span><span class="term-grav-val">7 tailored PDF resumes</span>\n' +
-            '<span class="term-grav-key">  open &lt;name&gt; </span><span class="term-grav-val">Jump/open: universe, neuroviai, github, linkedin, life, creds</span>\n' +
+            '<span class="term-grav-key">  open &lt;name&gt; </span><span class="term-grav-val">e.g. open universe, open neuroviai, open github, open life, open creds</span>\n' +
             '<span class="term-grav-key">  clear       </span><span class="term-grav-val">Clear terminal screen</span>',
         hi:
             '<span class="term-grav-sys">sebastian:</span> Hey! Welcome to Sangramjeet\'s interactive terminal.\n' +
@@ -325,21 +325,28 @@ function selectGravNode(key) {
         history.push(raw);
         historyIdx = history.length;
 
-        if (t === 'clear' || t === 'cls') {
+        // Normalize forgiving variants like "/open:universe", "jump/open:universe", "open:neuroviai"
+        var norm = t
+            .replace(/^jump\/+/, '')
+            .replace(/^\/+/, '')
+            .replace(/^open[:\s\/]+/, 'open ')
+            .replace(/\s+/g, ' ');
+
+        if (norm === 'clear' || norm === 'cls') {
             output.innerHTML = '';
             printLine('<span class="term-grav-sys">system:</span> Cleared. Try <span class="term-grav-cmd">hi</span> or <span class="term-grav-cmd">help</span>.');
             return;
         }
-        if (actions[t]) {
-            printLine(actions[t]());
+        if (actions[norm]) {
+            printLine(actions[norm]());
             return;
         }
-        var key = cmds[t] ? t : aliases[t];
+        var key = cmds[norm] ? norm : aliases[norm];
         if (key && cmds[key]) {
             printLine(cmds[key]);
         } else {
-            var hint = autocompleteList.find(function (c) { return c.indexOf(t.split(' ')[0]) === 0; });
-            printLine('<span class="term-grav-sys">sebastian:</span> Unknown command <span class="term-grav-cmd">' + escapeHtml(t) + '</span>.' +
+            var hint = autocompleteList.find(function (c) { return c.indexOf(norm.split(' ')[0]) === 0; });
+            printLine('<span class="term-grav-sys">sebastian:</span> Unknown command <span class="term-grav-cmd">' + escapeHtml(raw) + '</span>.' +
                 (hint ? ' Did you mean <span class="term-grav-cmd">' + hint + '</span>?' : ' Type <span class="term-grav-cmd">help</span> or click any chip below.'));
         }
     }
